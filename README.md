@@ -1,7 +1,6 @@
 # nanocatalyst
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/everythingchalna/nanocatalyst/actions/workflows/ci.yml/badge.svg)](https://github.com/everythingchalna/nanocatalyst/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
 A catalyst structure generation model you can train for **under $20** (97 min on TPU v6e-8), or **free** via Google's [TRC program](https://sites.research.google/trc/). One flag — `--depth 8` — configures everything: model size, learning rate, batch size, training horizon. Built on Karpathy's [nanochat](https://github.com/karpathy/nanochat) and JAX/Flax.
