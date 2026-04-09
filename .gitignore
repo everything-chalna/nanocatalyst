@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project data & artifacts
+data/raw/
+data/tokenized*/
+data/tokenizer*/
+runs/
+checkpoints/
+*.parquet
+*.extxyz
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Processed data
+data/processed/
+
+# Lockfiles
+uv.lock
+
+# Internal planning docs
+PLAN_*.md
+
+# Misc
+*.log
+data/processed/
+uv.lock
+PLAN_*.md

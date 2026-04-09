@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nanocatalyst"
+version = "0.1.0"
+description = "Minimal JAX/Flax transformer for catalyst structure generation with single-parameter depth scaling"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+keywords = ["catalyst", "transformer", "jax", "structure-generation", "materials-science"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+dependencies = [
+    "jax>=0.4.20",
+    "flax>=0.8.0",
+    "optax>=0.1.7",
+    "orbax-checkpoint>=0.5.0",
+    "numpy>=1.24.0",
+    "tokenizers>=0.15.0",
+    "pyarrow>=14.0.0",
+    "ase>=3.22.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "pymatgen>=2024.1.0",
+    "matminer>=0.9.0",
+    "scipy>=1.11.0",
+]
+tpu = [
+    "jax[tpu]>=0.4.20",
+    "gcsfs>=2023.10.0",
+]
+hub = [
+    "huggingface-hub>=0.20.0",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/everythingchalna/nanocatalyst"
+Repository = "https://github.com/everythingchalna/nanocatalyst"
+Issues = "https://github.com/everythingchalna/nanocatalyst/issues"
+Documentation = "https://github.com/everythingchalna/nanocatalyst/blob/main/ARCHITECTURE.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["catalyst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
