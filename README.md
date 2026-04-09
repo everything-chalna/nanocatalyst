@@ -5,7 +5,7 @@
 
 A catalyst structure generation model you can train for **under $20** (97 min on TPU v6e-8), or **free** via Google's [TRC program](https://sites.research.google/trc/). One flag — `--depth 8` — configures everything: model size, learning rate, batch size, training horizon. Built on Karpathy's [nanochat](https://github.com/karpathy/nanochat) and JAX/Flax.
 
-[CatGPT](https://github.com/SeoinBack/CatGPT) ([JACS 2024](https://doi.org/10.1021/jacs.4c11504)) proved that LLMs can generate novel catalyst structures, but reproducing it requires 2M training samples, 100M+ parameters, 30 epochs on an RTX 3090 ($200+, 26 days). nanocatalyst reaches 96% generation validity with **11x less data**, **4x fewer parameters**, and **10x lower cost** ($18, 97 min), while achieving 100% uniqueness and novelty (vs. CatGPT's 20.8% and 9.1%).
+[CatGPT](https://github.com/SeoinBack/CatGPT) ([JACS 2024](https://doi.org/10.1021/jacs.4c11504)) proved that LLMs can generate novel catalyst structures, but reproducing it requires 2M training samples, 100M+ parameters, 30 epochs on an RTX 3090 ($200+, 26 days). nanocatalyst reaches 96% generation validity with **11x less data**, **4x fewer parameters**, and **10x lower cost** ($18, 97 min), while achieving **100% uniqueness and novelty** (vs. CatGPT's 20.8% and 9.1%).
 
 ## Results
 
