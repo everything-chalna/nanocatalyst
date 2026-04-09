@@ -4,31 +4,32 @@
 [![CI](https://github.com/everythingchalna/nanocatalyst/actions/workflows/ci.yml/badge.svg)](https://github.com/everythingchalna/nanocatalyst/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
-A catalyst structure generation model you can train for **under $30** (96 min on TPU v5p-8), or **free** via Google's [TRC program](https://sites.research.google/trc/). One flag — `--depth 8` — configures everything: model size, learning rate, batch size, training horizon. Built on Karpathy's [nanochat](https://github.com/karpathy/nanochat) and JAX/Flax.
+A catalyst structure generation model you can train for **under $20** (97 min on TPU v6e-8), or **free** via Google's [TRC program](https://sites.research.google/trc/). One flag — `--depth 8` — configures everything: model size, learning rate, batch size, training horizon. Built on Karpathy's [nanochat](https://github.com/karpathy/nanochat) and JAX/Flax.
 
-[CatGPT](https://github.com/SeoinBack/CatGPT) ([JACS 2024](https://doi.org/10.1021/jacs.4c11504)) proved that LLMs can generate novel catalyst structures, but reproducing it requires 2M training samples, 100M+ parameters, and 30 epochs on an RTX 3090. That cost was the motivation for this project — nanocatalyst reaches 95% generation validity with **11x less data** and **4x fewer parameters**.
+[CatGPT](https://github.com/SeoinBack/CatGPT) ([JACS 2024](https://doi.org/10.1021/jacs.4c11504)) proved that LLMs can generate novel catalyst structures, but reproducing it requires 2M training samples, 100M+ parameters, and 30 epochs on an RTX 3090. That cost was the motivation for this project — nanocatalyst reaches 96% generation validity with **11x less data** and **4x fewer parameters**, with 100% uniqueness and novelty.
 
 ## Results
 
 ```
 Model:    25.2M params (depth=8, n_embd=512, n_layer=8, n_head=8)
 Data:     173,665 train / 9,644 val
-Training: 20 epochs, 96 min on TPU v5p-8 (~$27, free via TRC)
-Result:   val_loss=0.9288
+Training: 20 epochs, 97 min on TPU v6e-8 (free via TRC)
+Result:   val_loss=0.9518
 ```
 
 ### Benchmark (CuPt3 + OH, T=0.8, top_k=40, 100 samples)
 
 | Check | Result | Note |
 |-------|--------|------|
-| Parseable | 100/100 | All generated strings are valid format |
-| Element Match | 100/100 | Constrained decoding eliminates hallucination |
-| Lattice Valid | 100/100 | |
-| Angles Valid | 100/100 | |
-| Volume Valid | 100/100 | |
-| Min Distance (>= 0.5A) | 95/100 | Only failure mode: overlapping atoms |
-| **Generation Validity** | **95/100 (95.0%)** | |
-| **Uniqueness** | **95/95 (100.0%)** | |
+| Parseable | 96/100 | |
+| Element Match | 96/100 | Constrained decoding eliminates hallucination |
+| Lattice Valid | 96/100 | |
+| Angles Valid | 96/100 | |
+| Volume Valid | 96/100 | |
+| **Generation Validity** | **96/100 (96.0%)** | |
+| **Uniqueness** | **96/96 (100.0%)** | |
+| **Novelty** | **96/96 (100.0%)** | |
+| Min Distance (≥ 0.5Å) | 83/96 (86.5%) | Primary failure mode: overlapping atoms |
 
 ### Comparison
 
@@ -36,11 +37,14 @@ Result:   val_loss=0.9288
 |---|---|---|---|
 | Training data | 2M (OC20) | same | 174K |
 | Parameters | ~100M+ | same | 25.2M |
-| Generation Validity | 99.7% | 99.7% | 95.0% |
-| Structural Validity | 68.6% | 100% (bypass) | 95.0% |
+| Generation Validity | 99.7% | 99.7% | 96.0% |
+| Structural Validity | 68.6% | 100% (bypass) | 96.0% |
 | Uniqueness | 20.8% (T=1.0) | — | 100% (T=0.8) |
+| Novelty | — | — | 100% |
 | Bypass needed | No | Yes | No |
-| Training cost | RTX 3090, 30 epochs | same | ~$27 (96 min) |
+| Training cost | ~$200 (RTX 3090, ~616 hrs) | same | ~$18 (TPU v6e-8, 97 min) |
+
+> **Cost estimation:** CatGPT training time estimated from paper (1.48 hr/1K steps × 416K steps ≈ 616 hrs ≈ 26 days). GPU cost based on [RunPod](https://www.runpod.io/gpu-models/rtx-3090) RTX 3090 at ~$0.33/hr. TPU cost based on GCP on-demand v6e at $1.375/chip-hr × 8 chips. Our training was free via [Google TRC](https://sites.research.google/trc/).
 
 ## Quick Start
 
