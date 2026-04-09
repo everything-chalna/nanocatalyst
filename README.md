@@ -34,14 +34,14 @@ Result:   val_loss=0.9518
 
 | | CatGPT | CatGPT-BP | **Ours** |
 |---|---|---|---|
-| Training data | 2M (OC20) | same | 174K |
-| Parameters | ~100M+ | same | 25.2M |
+| Training data | 2M (OC20) | same | **174K** |
+| Parameters | ~100M+ | same | **25.2M** |
 | Generation Validity | 99.7% | 99.7% | 96.0% |
-| Structural Validity | 68.6% | 100% (bypass) | 96.0% |
-| Uniqueness | 20.8% (T=1.0) | — | 100% (T=0.8) |
-| Novelty | — | — | 100% |
-| Bypass needed | No | Yes | No |
-| Training cost | ~$200 (RTX 3090, ~616 hrs) | same | ~$18 (TPU v6e-8, 97 min) |
+| Structural Validity | 68.6% | 100% (bypass) | **96.0%** |
+| Uniqueness | 20.8% (T=1.0) | — | **100% (T=0.8)** |
+| Novelty | — | — | **100%** |
+| Bypass needed | No | Yes | **No** |
+| Training cost | ~$200 (RTX 3090, ~616 hrs) | same | **~$18 (TPU v6e-8, 97 min)** |
 
 > **Cost estimation:** CatGPT training time estimated from paper (1.48 hr/1K steps × 416K steps ≈ 616 hrs ≈ 26 days). GPU cost based on [RunPod](https://www.runpod.io/gpu-models/rtx-3090) RTX 3090 at ~$0.33/hr. TPU cost based on GCP on-demand v6e at $1.375/chip-hr × 8 chips. Our training was free via [Google TRC](https://sites.research.google/trc/).
 
